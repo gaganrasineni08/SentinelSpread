@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SentinelSpread: Complete End-to-End Technical Master Guide</title>
+  
+  <!-- MathJax for KaTeX/LaTeX math -->
+  <script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']]
+    },
+    svg: { fontCache: 'global' }
+  };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- Mermaid.js for Diagrams -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'neutral',
+      flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' }
+    });
+  </script>
+
+  <style>
+    @page {
+      size: A4;
+      margin: 16mm 14mm 18mm 14mm;
+      @bottom-right {
+        content: "Page " counter(page) " of " counter(pages);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-size: 8pt;
+        color: #64748b;
+      }
+      @bottom-left {
+        content: "SentinelSpread — Covert Communication System & Detector Suite";
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-size: 8pt;
+        color: #64748b;
+      }
+    }
+
+    *, *:before, *:after {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 10pt;
+      line-height: 1.55;
+      color: #1e293b;
+      background: #ffffff;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Title Cover Page Header */
+    .doc-header {
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+    }
+    .doc-title {
+      font-size: 20pt;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.2;
+      margin: 0 0 6px 0;
+      letter-spacing: -0.02em;
+    }
+    .doc-subtitle {
+      font-size: 11pt;
+      color: #2563eb;
+      font-weight: 600;
+      margin: 0 0 10px 0;
+    }
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 8pt;
+      font-weight: 600;
+    }
+    .badge {
+      background: #f1f5f9;
+      color: #334155;
+      padding: 3px 8px;
+      border-radius: 4px;
+      border: 1px solid #e2e8f0;
+    }
+    .badge-primary {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-color: #bfdbfe;
+    }
+    .badge-success {
+      background: #ecfdf5;
+      color: #047857;
+      border-color: #a7f3d0;
+    }
+
+    /* Headings */
+    h1 {
+      font-size: 15pt;
+      font-weight: 700;
+      color: #0f172a;
+      margin-top: 24px;
+      margin-bottom: 10px;
+      border-bottom: 1.5px solid #e2e8f0;
+      padding-bottom: 4px;
+      page-break-after: avoid;
+    }
+    h2 {
+      font-size: 12pt;
+      font-weight: 700;
+      color: #1e293b;
+      margin-top: 18px;
+      margin-bottom: 8px;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-size: 10.5pt;
+      font-weight: 600;
+      color: #334155;
+      margin-top: 14px;
+      margin-bottom: 6px;
+      page-break-after: avoid;
+    }
+    h4 {
+      font-size: 9.5pt;
+      font-weight: 600;
+      color: #475569;
+      margin-top: 10px;
+      margin-bottom: 4px;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 9px 0;
+      text-align: justify;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 16px 0;
+      font-size: 8.5pt;
+      page-break-inside: avoid;
+    }
+    th, td {
+      padding: 6px 10px;
+      text-align: left;
+      border: 1px solid #cbd5e1;
+      vertical-align: top;
+    }
+    th {
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    /* Code Blocks & Inlines */
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 8.5pt;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+    pre {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 12px;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: 8pt;
+      line-height: 1.45;
+      margin: 10px 0;
+      page-break-inside: avoid;
+    }
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+
+    /* Callouts / Alerts */
+    .callout {
+      border-left: 4px solid #2563eb;
+      background: #eff6ff;
+      padding: 9px 12px;
+      border-radius: 0 6px 6px 0;
+      margin: 12px 0;
+      page-break-inside: avoid;
+    }
+    .callout-title {
+      font-weight: 700;
+      font-size: 8.5pt;
+      color: #1e40af;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .callout-important {
+      border-color: #dc2626;
+      background: #fef2f2;
+    }
+    .callout-important .callout-title {
+      color: #b91c1c;
+    }
+    .callout-tip {
+      border-color: #059669;
+      background: #f0fdf4;
+    }
+    .callout-tip .callout-title {
+      color: #047857;
+    }
+
+    blockquote {
+      border-left: 3px solid #94a3b8;
+      margin: 8px 0;
+      padding: 4px 12px;
+      color: #475569;
+      font-style: italic;
+      background: #f8fafc;
+      page-break-inside: avoid;
+    }
+
+    /* Diagrams */
+    .mermaid {
+      text-align: center;
+      margin: 16px 0;
+      page-break-inside: avoid;
+      background: #f8fafc;
+      padding: 10px;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+    }
+
+    /* Lists */
+    ul, ol {
+      margin: 0 0 10px 0;
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 3px;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #e2e8f0;
+      margin: 18px 0;
+    }
+
+    /* Avoid breaking inside important blocks */
+    .break-before {
+      page-break-before: always;
+    }
+  </style>
+</head>
+<body>
+  <div class="doc-header">
+    <div class="doc-title">SentinelSpread: Technical Master Guide</div>
+    <div class="doc-subtitle">Spread-Spectrum Covert Communication System & Detector Suite</div>
+    <div class="meta-badges">
+      <span class="badge badge-primary">SDR & DSP Pipeline</span>
+      <span class="badge badge-primary">AES-256-GCM + RSA-2048-OAEP</span>
+      <span class="badge badge-primary">DSSS Processing Gain (12..21 dB)</span>
+      <span class="badge badge-primary">Despread-First Receiver</span>
+      <span class="badge badge-success">87/87 Tests Passing</span>
+      <span class="badge">GNU Radio 3.10 Compatible</span>
+      <span class="badge">FastAPI & Three.js Web Workbench</span>
+    </div>
+  </div>
+
+  <h1 id="sentinelspread-complete-end-to-end-technical-master-guide">SentinelSpread: Complete End-to-End Technical Master Guide</h1>
+<blockquote>
+<p><strong>Project Name:</strong> SentinelSpread: Spread-Spectrum Covert Communication System &amp; Detector Suite<br />
+<strong>Repository:</strong> <a href="https://github.com/gaganrasineni08/SentinelSpread">gaganrasineni08/SentinelSpread</a><br />
+<strong>Target Audience:</strong> Review Committee, Technical Evaluators, Viva Defense<br />
+<strong>Quick Start Helper:</strong> <code>./run.sh start</code> | <code>./run.sh test</code> | <code>./run.sh demo-audio</code></p>
+</blockquote>
+<hr />
+<h2 id="table-of-contents">Table of Contents</h2>
+<ol>
+<li><a href="#1-executive-summary--problem-statement">Executive Summary &amp; Problem Statement</a></li>
+<li><a href="#2-theoretical--mathematical-foundations">Theoretical &amp; Mathematical Foundations</a>
+   - <a href="#21-shannon-hartley-theorem--negative-snr-transmission">2.1 Shannon-Hartley Theorem &amp; Negative SNR Transmission</a>
+   - <a href="#22-direct-sequence-spread-spectrum-dsss--processing-gain">2.2 Direct Sequence Spread Spectrum (DSSS) &amp; Processing Gain</a>
+   - <a href="#23-linear-feedback-shift-registers-lfsr--maximal-length-sequences">2.3 Linear Feedback Shift Registers (LFSR) &amp; Maximal Length Sequences</a>
+   - <a href="#24-pulse-shaping--nyquist-isi-free-filtering-rrc">2.4 Pulse Shaping &amp; Nyquist ISI-Free Filtering (RRC)</a>
+   - <a href="#25-digital-modulation--theoretical-bit-error-rate">2.5 Digital Modulation &amp; Theoretical Bit Error Rate</a></li>
+<li><a href="#3-end-to-end-architectural-data-flow">End-to-End Architectural Data Flow</a></li>
+<li><a href="#4-deep-dive-the-5-engineering-stages">Deep Dive: The 5 Engineering Stages</a>
+   - <a href="#41-stage-1-input-tagging--hybrid-cryptography">4.1 Stage 1: Input Tagging &amp; Hybrid Cryptography</a>
+   - <a href="#42-stage-2-baseband-modulation-pulse-shaping--awgn-channel">4.2 Stage 2: Baseband Modulation, Pulse Shaping &amp; AWGN Channel</a>
+   - <a href="#43-stage-3-dsss-spreading--correlator-despreading">4.3 Stage 3: DSSS Spreading &amp; Correlator Despreading</a>
+   - <a href="#44-stage-4-gnu-radio-software-sdr--the-dual-receiver-architecture">4.4 Stage 4: GNU Radio Software SDR &amp; The Dual Receiver Architecture</a>
+   - <a href="#45-stage-5-passive-adversarial-detectors--dynamic-hardening-countermeasures">4.5 Stage 5: Passive Adversarial Detectors &amp; Dynamic Hardening Countermeasures</a></li>
+<li><a href="#5-the-web-application--20-tool-workbench-architecture">The Web Application &amp; 20-Tool Workbench Architecture</a>
+   - <a href="#51-full-stack-design-fastapi--threejs">5.1 Full-Stack Design (FastAPI + Three.js)</a>
+   - <a href="#52-password-protected-lsb-image-steganography-engineered-feature">5.2 Password-Protected LSB Image Steganography (Engineered Feature)</a>
+   - <a href="#53-audio-steganography--dct-watermarking">5.3 Audio Steganography &amp; DCT Watermarking</a>
+   - <a href="#54-educational-rsa--primality-engine">5.4 Educational RSA &amp; Primality Engine</a></li>
+<li><a href="#6-codebase-directory--file-by-file-guide">Codebase Directory &amp; File-by-File Guide</a></li>
+<li><a href="#7-step-by-step-message-trace-from-text-to-air-to-text">Step-by-Step Message Trace (From Text to Air to Text)</a></li>
+<li><a href="#8-comprehensive-viva--review-defense-qa">Comprehensive Viva &amp; Review Defense Q&amp;A</a></li>
+</ol>
+<hr />
+<h2 id="1-executive-summary-problem-statement">1. Executive Summary &amp; Problem Statement</h2>
+<h3 id="the-problem">The Problem</h3>
+<p>Traditional secure communication relies solely on <strong>cryptography</strong> (e.g., standard AES, TLS, RSA). While cryptography conceals the <em>meaning</em> of a transmission, it leaves the transmission's <em>presence</em> completely exposed:
+1. An eavesdropper or electronic intelligence (ELINT) sensor monitoring radio frequencies detects power spikes above the thermal noise floor.
+2. The observer can classify modulation types, record carrier frequencies, calculate traffic metadata, and physically geolocate the transmitter.
+3. In hostile, restricted, or censorship environments, the mere act of transmitting encrypted data attracts scrutiny or targeted jamming.</p>
+<h3 id="the-sentinelspread-solution">The SentinelSpread Solution</h3>
+<p><strong>SentinelSpread</strong> achieves <strong>Low Probability of Intercept (LPI)</strong> and <strong>Low Probability of Detection (LPD)</strong> by combining two layers of defense:
+1. <strong>Cryptographic Confidentiality &amp; Integrity:</strong> Every payload is encapsulated in authenticated <strong>AES-256-GCM</strong> with an ephemeral key wrapped in <strong>RSA-2048-OAEP</strong>.
+2. <strong>Electromagnetic Camouflage (DSSS):</strong> Direct Sequence Spread Spectrum multiplies the narrowband digital symbols by a high-rate pseudo-random noise (PN) sequence. This spreads the transmission power over a bandwidth $16\times$ to $128\times$ wider than the message bandwidth. The signal's power spectral density (PSD) drops <strong>below the background thermal noise floor</strong> ($SNR &lt; 0\text{ dB}$, down to $-15\text{ dB}$).
+3. <strong>Dual-Receiver Innovation:</strong> A classic receiver synchronizes carrier and timing on raw chips and fails when SNR drops below $+4\text{ dB}$. SentinelSpread implements a novel <strong>despread-first receiver</strong> that applies the processing gain <em>before</em> phase tracking, unlocking error-free recovery at $-15\text{ dB}$.
+4. <strong>Adversarial Interception &amp; Hardening:</strong> An independent detector suite models a passive interceptor using Radiometer Energy, Wiener Entropy, Kurtosis, Carrier-Squaring, and Random Forest ML. In response, SentinelSpread deploys <strong>FHSS hopping</strong>, <strong>Hamming(7,4) FEC</strong>, and <strong>Adaptive Power Policies</strong> to systematically blind the detectors.
+5. <strong>Multi-Carrier Steganography Workbench:</strong> In addition to RF SDR, the platform incorporates a full web platform serving 20 cryptographic and steganographic tools (including password-authenticated image LSB and audio PCM16 stego).</p>
+<hr />
+<h2 id="2-theoretical-mathematical-foundations">2. Theoretical &amp; Mathematical Foundations</h2>
+<h3 id="21-shannon-hartley-theorem-negative-snr-transmission">2.1 Shannon-Hartley Theorem &amp; Negative SNR Transmission</h3>
+<p>Claude Shannon's Channel Capacity theorem states:
+$$C = B \log_2 \left(1 + \frac{S}{N}\right)$$</p>
+<p>Where:
+- $C$ = Channel capacity (error-free bits per second)
+- $B$ = Channel transmission bandwidth (Hz)
+- $\frac{S}{N}$ = Signal-to-Noise Ratio (linear power ratio)</p>
+<p>If signal power is less than noise power ($S &lt; N \implies \frac{S}{N} &lt; 1$, i.e. negative SNR in decibels):
+Using the approximation $\ln(1 + x) \approx x$ for small $x$:
+$$C \approx B \cdot \frac{S}{N \cdot \ln 2} \approx 1.442 \cdot B \cdot \frac{S}{N}$$</p>
+<p><strong>The Core Insight:</strong> Even if the Signal-to-Noise Ratio is severely negative ($S \ll N$), we can achieve any required channel capacity $C$ by expanding the transmission bandwidth $B$ proportionally! SentinelSpread exploits this fundamental law of physics.</p>
+<hr />
+<h3 id="22-direct-sequence-spread-spectrum-dsss-processing-gain">2.2 Direct Sequence Spread Spectrum (DSSS) &amp; Processing Gain</h3>
+<p>Let the data symbol period be $T_s$ and the spread-spectrum chip period be $T_c$, where $T_c \ll T_s$.
+The <strong>Spreading Factor (SF)</strong> is the ratio of chips per data symbol:
+$$SF = \frac{T_s}{T_c} = \frac{B_{ss}}{B_{data}}$$</p>
+<p>The theoretical <strong>Processing Gain ($G_p$)</strong> in decibels is:
+$$G_p = 10 \log_{10}(SF) = 10 \log_{10}\left(\frac{B_{ss}}{B_{data}}\right)$$</p>
+<p>At the receiver, correlating the incoming wideband signal with an identical, time-synchronized PN code despreads the desired signal while leaving background noise and interference uncorrelated:
+$$\left(\frac{S}{N}\right)<em>{out} = \left(\frac{S}{N}\right)</em>{in} + G_p \text{ (in dB)}$$</p>
+<table>
+<thead>
+<tr>
+<th>Spreading Factor (SF)</th>
+<th>Bandwidth Expansion</th>
+<th>Theoretical Processing Gain ($G_p$)</th>
+<th>Empirically Measured $G_p$</th>
+<th>Measurement Error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>16</strong></td>
+<td>$16\times$</td>
+<td>$12.04\text{ dB}$</td>
+<td>$11.97\text{ dB}$</td>
+<td>$-0.07\text{ dB}$</td>
+</tr>
+<tr>
+<td><strong>32</strong></td>
+<td>$32\times$</td>
+<td>$15.05\text{ dB}$</td>
+<td>$15.04\text{ dB}$</td>
+<td>$-0.01\text{ dB}$</td>
+</tr>
+<tr>
+<td><strong>64</strong></td>
+<td>$64\times$</td>
+<td>$18.06\text{ dB}$</td>
+<td>$18.07\text{ dB}$</td>
+<td>$+0.01\text{ dB}$</td>
+</tr>
+<tr>
+<td><strong>128</strong></td>
+<td>$128\times$</td>
+<td>$21.07\text{ dB}$</td>
+<td>$21.07\text{ dB}$</td>
+<td><strong>$0.00\text{ dB}$</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="23-linear-feedback-shift-registers-lfsr-maximal-length-sequences">2.3 Linear Feedback Shift Registers (LFSR) &amp; Maximal Length Sequences</h3>
+<p>PN sequences in SentinelSpread are generated using primitive polynomials over Galois Field $GF(2)$.
+An $n$-stage LFSR produces a periodic sequence of length:
+$$L = 2^n - 1$$</p>
+<p>Properties of $m$-sequences utilized in SentinelSpread:
+1. <strong>Balance Property:</strong> Number of ones is $2^{n-1}$, number of zeros is $2^{n-1} - 1$ (differ by exactly 1).
+2. <strong>Run Property:</strong> Half the runs are of length 1, a quarter of length 2, an eighth of length 3, etc.
+3. <strong>Ideal Autocorrelation Property:</strong>
+   $$R_c(\tau) = \begin{cases} 1 &amp; \text{if } \tau = 0 \pmod L \ -\frac{1}{L} &amp; \text{if } \tau \neq 0 \pmod L \end{cases}$$
+Because $R_c(\tau) \approx 0$ for all non-zero offsets $\tau$, sliding cross-correlation produces a sharp Kronecker delta peak, enabling sub-chip receiver synchronization.</p>
+<hr />
+<h3 id="24-pulse-shaping-nyquist-isi-free-filtering-rrc">2.4 Pulse Shaping &amp; Nyquist ISI-Free Filtering (RRC)</h3>
+<p>To prevent rectangular chip transitions from consuming infinite bandwidth (sinc spectrum) and causing adjacent-channel interference, SentinelSpread shapes chips using a <strong>Root-Raised Cosine (RRC)</strong> filter.</p>
+<p>The frequency response of an RRC filter is:
+$$H_{RRC}(f) = \begin{cases} 
+\sqrt{T} &amp; 0 \le |f| \le \frac{1-\alpha}{2T} \
+\sqrt{\frac{T}{2} \left[ 1 + \cos\left( \frac{\pi T}{\alpha} \left( |f| - \frac{1-\alpha}{2T} \right) \right) \right]} &amp; \frac{1-\alpha}{2T} \le |f| \le \frac{1+\alpha}{2T} \
+0 &amp; |f| &gt; \frac{1+\alpha}{2T}
+\end{cases}$$</p>
+<ul>
+<li><strong>Excess Bandwidth (Roll-off):</strong> $\alpha = 0.35$</li>
+<li><strong>Samples Per Symbol ($sps$):</strong> $4$ samples/chip</li>
+<li><strong>Filter Span:</strong> $10$ symbol periods ($N = 41$ symmetric taps)</li>
+<li><strong>Cascaded Matched Filtering:</strong> The transmitter filter $H_{RRC}(f)$ cascaded with the receiver matched filter $H_{RRC}^*(f)$ produces a full Raised Cosine filter $H_{RC}(f) = |H_{RRC}(f)|^2$, eliminating Inter-Symbol Interference (ISI) at sample instants while maximizing output SNR.</li>
+</ul>
+<hr />
+<h3 id="25-digital-modulation-theoretical-bit-error-rate">2.5 Digital Modulation &amp; Theoretical Bit Error Rate</h3>
+<p>The pipeline supports BPSK and Gray-coded QPSK.
+For BPSK modulation over Additive White Gaussian Noise (AWGN), theoretical bit error probability is given by the Gaussian Q-function:
+$$P_b = Q\left(\sqrt{\frac{2E_b}{N_0}}\right) = \frac{1}{2} \text{erfc}\left(\sqrt{\frac{E_b}{N_0}}\right)$$</p>
+<p>Where $\frac{E_b}{N_0}$ is energy per bit to noise spectral density ratio.
+Gray-coded QPSK transmits 2 bits per symbol ($k=2$) at equal $E_b/N_0$, achieving the identical theoretical BER waterfall curve while consuming half the spectral bandwidth.</p>
+<hr />
+<h2 id="3-end-to-end-architectural-data-flow">3. End-to-End Architectural Data Flow</h2>
+<div class="mermaid">sequenceDiagram
+    autonumber
+    actor Alice as Transmitter (TX)
+    participant Crypto as Crypto Engine
+    participant DSSS as DSSS Spreader
+    participant Modem as Baseband RRC
+    participant Channel as AWGN / SDR Channel
+    participant RXSync as Acquisition &amp; Sync
+    participant Despread as Correlator Despreader
+    actor Bob as Receiver (RX)
+
+    Alice-&gt;&gt;Crypto: Plaintext Payload + Receiver Public Key
+    Note over Crypto: 1. Generate 256-bit AES session key&lt;br/&gt;2. Seal payload with AES-256-GCM&lt;br/&gt;3. Wrap AES key with RSA-2048-OAEP
+    Crypto-&gt;&gt;DSSS: Serialized CryptoBundle (331+ bytes)
+    Note over DSSS: 1. Generate PN Sequence (m-sequence)&lt;br/&gt;2. Multiply each bit symbol by SF chips&lt;br/&gt;3. Prepend 255-chip Barker/M-preamble
+    DSSS-&gt;&gt;Modem: Chip Stream (BPSK mapped)
+    Note over Modem: RRC Interpolation Filter (sps=4, alpha=0.35)
+    Modem-&gt;&gt;Channel: Transmit Shaped IQ Stream
+    Note over Channel: AWGN Noise Added (SNR = -8 dB to -15 dB)&lt;br/&gt;Carrier Frequency Offset Delta-f added
+    Channel-&gt;&gt;RXSync: Noisy Complex IQ Samples
+    Note over RXSync: Preamble Cross-Correlation Detection&lt;br/&gt;Burst Frame Boundary Lock
+    RXSync-&gt;&gt;Despread: Synchronized Chip Stream
+    Note over Despread: Correlate with Bob's local PN code&lt;br/&gt;Injects Processing Gain Gp (+12 to +21 dB)
+    Despread-&gt;&gt;Bob: Costas Loop Phase Tracking &amp; Demapping
+    Note over Bob: 1. Unwrap AES key with RSA Private Key&lt;br/&gt;2. Verify AES-GCM 128-bit authentication tag&lt;br/&gt;3. Extract Verified Plaintext
+</div>
+<hr />
+<h2 id="4-deep-dive-the-5-engineering-stages">4. Deep Dive: The 5 Engineering Stages</h2>
+<h3 id="41-stage-1-input-tagging-hybrid-cryptography">4.1 Stage 1: Input Tagging &amp; Hybrid Cryptography</h3>
+<h4 id="header-specification-sentinelspreadinputheaderpy">Header Specification (<code>sentinelspread/input/header.py</code>)</h4>
+<p>To prevent framing ambiguity, the payload is prefixed with a 16-byte packed binary header (<code>&gt;4sBBII</code>):
+- <code>magic</code>: <code>b"SSPD"</code> (4 bytes identifying SentinelSpread packet)
+- <code>version</code>: <code>0x01</code> (1 byte protocol version)
+- <code>payload_type</code>: <code>0x01</code> (<code>TEXT</code>), <code>0x02</code> (<code>AUDIO</code>), <code>0x03</code> (<code>BINARY</code>)
+- <code>original_length</code>: 4-byte unsigned integer indicating original byte size
+- <code>reserved</code>: 4 bytes reserved for forward error flags</p>
+<h4 id="cryptographic-architecture-sentinelspreadcrypto">Cryptographic Architecture (<code>sentinelspread/crypto/</code>)</h4>
+<p>SentinelSpread implements <strong>Hybrid Cryptography</strong>:
+1. <strong>Asymmetric Key Exchange (RSA-2048-OAEP):</strong>
+   - Public/Private keypair generated with $e=65537$.
+   - Uses Optimal Asymmetric Encryption Padding (OAEP) with SHA-256 and MGF1 to protect against Coppersmith and Bleichenbacher padding oracle attacks.
+2. <strong>Symmetric Authenticated Session Encryption (AES-256-GCM):</strong>
+   - For every burst, a fresh, cryptographically secure 256-bit AES key is generated via OS CSPRNG.
+   - Galois/Counter Mode (GCM) encrypts the header-tagged payload with a 96-bit random nonce.
+   - Produces a 128-bit authentication tag $T$.
+3. <strong>CryptoBundle Packing:</strong>
+   All cryptographic parameters are serialized into a binary stream:
+   <code>[2B key_len | 1B nonce_len | 1B tag_len | wrapped_key (256B) | nonce (12B) | tag (16B) | ciphertext]</code>
+   Total overhead = $306\text{ bytes} + \text{payload length}$.</p>
+<blockquote>
+<p><strong>Critical Security Feature:</strong> Unlike CBC or CTR modes which silently output garbage upon corruption, <strong>AES-GCM is an AEAD mode</strong>. If even one single bit in the 306+ byte crypto bundle is altered by noise or an active jammer, authentication tag verification fails immediately, guaranteeing zero silent corruptions.</p>
+</blockquote>
+<hr />
+<h3 id="42-stage-2-baseband-modulation-pulse-shaping-awgn-channel">4.2 Stage 2: Baseband Modulation, Pulse Shaping &amp; AWGN Channel</h3>
+<h4 id="constellation-mapping-sentinelspreadmodemmapperpy">Constellation Mapping (<code>sentinelspread/modem/mapper.py</code>)</h4>
+<ul>
+<li><strong>BPSK:</strong> Bit $0 \to -1.0$, Bit $1 \to +1.0$ (Normalized symbol energy $E_s = 1.0$).</li>
+<li><strong>QPSK:</strong> Gray-coded quadrant mapping:
+  $$\begin{aligned}
+  00 &amp;\to \frac{+1 + j}{\sqrt{2}}, &amp; 01 &amp;\to \frac{-1 + j}{\sqrt{2}} \
+  11 &amp;\to \frac{-1 - j}{\sqrt{2}}, &amp; 10 &amp;\to \frac{+1 - j}{\sqrt{2}}
+  \end{aligned}$$</li>
+</ul>
+<h4 id="matched-filtering-sentinelspreadmodemrrcpy">Matched Filtering (<code>sentinelspread/modem/rrc.py</code>)</h4>
+<ul>
+<li>Filter impulse response $h[n]$ is energy-normalized: $\sum_{n} h[n]^2 = 1.0$.</li>
+<li>Prevents spectral regrowth and confines $99.9\%$ of signal power within bandwidth:
+  $$B = \frac{1 + \alpha}{T_c}$$</li>
+</ul>
+<h4 id="awgn-channel-simulation-sentinelspreadchannelawgnpy">AWGN Channel Simulation (<code>sentinelspread/channel/awgn.py</code>)</h4>
+<p>Calibrated channel model injects complex Gaussian noise:
+$$w[n] \sim \mathcal{CN}\left(0, \sigma^2\right)$$
+where $\sigma = \sqrt{\frac{P_{\text{sig}}}{10^{\text{SNR}_{\text{dB}}/10}}}$.
+Also supports frequency offsets:
+$$r[n] = s[n] e^{j (2\pi \Delta f \cdot n + \theta_0)} + w[n]$$</p>
+<hr />
+<h3 id="43-stage-3-dsss-spreading-correlator-despreading">4.3 Stage 3: DSSS Spreading &amp; Correlator Despreading</h3>
+<h4 id="spreader-architecture-sentinelspreaddsssspreaderpy">Spreader Architecture (<code>sentinelspread/dsss/spreader.py</code>)</h4>
+<ul>
+<li>Takes baseband symbols $d[k] \in {-1, +1}$ and multiplies each by a synchronized PN sequence $p[n] \in {-1, +1}$ of length $SF$:
+  $$c[k \cdot SF + m] = d[k] \cdot p[m], \quad m \in {0, 1, \dots, SF-1}$$</li>
+<li>Appends a 255-chip maximal-length sequence preamble for receiver frame synchronization.</li>
+</ul>
+<h4 id="correlator-receiver-sentinelspreaddssscorrelatorpy">Correlator Receiver (<code>sentinelspread/dsss/correlator.py</code>)</h4>
+<p>The despreader correlates the incoming chip stream $y[n]$ with the stored reference code $p[m]$:
+$$\hat{d}[k] = \text{sign}\left( \frac{1}{SF} \sum_{m=0}^{SF-1} y[k \cdot SF + m] \cdot p[m] \right)$$
+If $y[n] = d[k] \cdot p[m] + w[n]$:
+$$\frac{1}{SF} \sum_{m=0}^{SF-1} \left(d[k] p^2[m] + w[m] p[m]\right) = d[k] + \frac{1}{SF} \sum_{m=0}^{SF-1} w[m] p[m]$$
+Since $p^2[m] = 1$, the desired signal retains full unit amplitude, while noise variance is reduced by $\frac{1}{SF}$, yielding the theoretical processing gain $G_p = 10 \log_{10}(SF)$.</p>
+<hr />
+<h3 id="44-stage-4-gnu-radio-software-sdr-the-dual-receiver-architecture">4.4 Stage 4: GNU Radio Software SDR &amp; The Dual Receiver Architecture</h3>
+<p>Stage 4 integrates the Python pipeline into a high-rate GNU Radio 3.10 flowgraph (<code>sentinelspread/gnuradio/</code>):
+- Embedded Python Source (<code>crypto_dsss_tx</code>): Cryptography + Spreading.
+- GNU Radio C++ Blocks: RRC Interpolation filter, Mueller &amp; Müller timing sync, 2nd-order Costas loop.
+- Embedded Python Sink (<code>dsss_crypto_rx</code>): Sliding correlator, despreader, AES-GCM decryption.</p>
+<h4 id="the-architectural-breakthrough-two-receiver-topologies">The Architectural Breakthrough: Two Receiver Topologies</h4>
+<pre><code>A. Classic Receiver Chain:
+   Raw IQ ---&gt; [ M&amp;M Symbol Sync ] ---&gt; [ Costas Loop ] ---&gt; [ Despreader ] ---&gt; Decrypt
+   (Operates before Processing Gain: FAILS at SNR &lt; +4.4 dB)
+
+B. Despread-First Receiver Chain (SentinelSpread Innovation):
+   Raw IQ ---&gt; [ Preamble Cross-Corr ] ---&gt; [ DESPREADER ] ---&gt; [ Phase Tracking ] ---&gt; Decrypt
+   (Applies Processing Gain Gp FIRST: SUCCEEDS at SNR down to -15.0 dB)
+</code></pre>
+<ol>
+<li><strong>Why the Classic Chain Fails in Covert Links:</strong>
+   Symbol synchronizers and Costas loops require a clean constellation to detect zero-crossings and phase error. When $SNR &lt; 0\text{ dB}$, noise completely drowns out constellation points. The phase detector outputs purely random uniform noise, causing the Costas loop to slip cycles and drop lock. It can never reach the despreader.</li>
+<li><strong>How SentinelSpread's Despread-First Chain Succeeds:</strong>
+   The despread-first receiver performs non-coherent sliding cross-correlation over the known preamble to locate the burst boundary. It then immediately applies the PN correlator, <strong>boosting SNR by up to $+21\text{ dB}$ before handing the signal to carrier tracking</strong>. The Costas loop operates on high-SNR despread symbols, maintaining flawless lock even when the raw channel is $-15\text{ dB}$.</li>
+</ol>
+<hr />
+<h3 id="45-stage-5-passive-adversarial-detectors-dynamic-hardening-countermeasures">4.5 Stage 5: Passive Adversarial Detectors &amp; Dynamic Hardening Countermeasures</h3>
+<p>Stage 5 models a hostile electronic surveillance observer attempting to detect the covert signal without knowledge of the PN sequence or crypto keys (<code>sentinelspread/detector/</code>):</p>
+<h4 id="the-6-adversarial-detectors">The 6 Adversarial Detectors</h4>
+<ol>
+<li><strong>Energy Radiometer (<code>energy</code>):</strong>
+   Computes mean received power over window $N$:
+   $$T_{\text{energy}} = \frac{1}{N} \sum_{n=0}^{N-1} |x[n]|^2$$
+   - <em>Limitation (The SNR Wall):</em> Real receivers experience $\pm 0.5\text{ dB}$ noise floor uncertainty due to thermal drift and AGC variations. Once signal power is lower than this uncertainty band (e.g. $SNR &lt; -12\text{ dB}$), detection probability collapses to random guessing ($21\%$).</li>
+<li><strong>Spectral Flatness / Wiener Entropy (<code>flatness</code>):</strong>
+   Ratio of geometric mean to arithmetic mean of power spectral density:
+   $$\Xi = \frac{\exp\left(\frac{1}{M}\sum_{k=0}^{M-1} \ln S[k]\right)}{\frac{1}{M}\sum_{k=0}^{M-1} S[k]}$$
+   - <em>DSSS Defense:</em> Plain DSSS spreads energy uniformly across the observed band. Measured detection rate is <strong>$0\%$ at all SNR levels</strong>—the spectrum is as flat as thermal noise!</li>
+<li><strong>Kurtosis Detector (<code>kurtosis</code>):</strong>
+   Measures excess 4th moment:
+   $$\kappa = \frac{\mathbb{E}[|x|^4]}{\left(\mathbb{E}[|x|^2]\right)^2} - 2$$
+   Detects non-Gaussianity of digital constellations. Drops to $0\%$ below $-12\text{ dB}$.</li>
+<li><strong>Carrier-Squaring Detector (<code>squaring</code>):</strong>
+   Computes spectrum of $y[n] = x^2[n]$. Since BPSK symbols are $\pm 1$, squaring eliminates the data modulation:
+   $$\left(d[n] \cos(2\pi f_c n)\right)^2 = \frac{1}{2} + \frac{1}{2}\cos(4\pi f_c n)$$
+   Exposes a discrete carrier harmonic at $2f_c$ that easily rises above noise, catching plain DSSS $100\%$ of the time down to $-12\text{ dB}$.</li>
+<li><strong>Cyclostationary Autocorrelation Detector (<code>autocorrelation</code>):</strong>
+   Searches for non-zero lag peaks caused by repeating chip duration $T_c$.</li>
+<li><strong>Machine Learning Classifier (<code>ml</code>):</strong>
+   Trains a Random Forest ensemble across all 5 extracted statistical features.</li>
+</ol>
+<h4 id="the-hardening-countermeasures-sentinelspreadharden">The Hardening Countermeasures (<code>sentinelspread/harden/</code>)</h4>
+<p>To neutralize the squaring and cyclostationary detectors, SentinelSpread implements three countermeasures:
+1. <strong>Frequency-Hopping Spread Spectrum (FHSS):</strong>
+   Chips are pseudo-randomly hopped across 8 sub-band frequencies every 32 chips based on an HKDF session key.
+   - <em>Result:</em> Disperses carrier harmonic energy across multiple bins. <strong>Squaring detection drops from $100\%$ down to $4\%$ at $-12\text{ dB}$ SNR!</strong>
+2. <strong>Hamming(7,4) FEC + Block Interleaving:</strong>
+   Encodes 4 data bits into 7 code bits with parity check matrix $H$. Corrects single-bit errors per block and disperses burst errors, protecting the crypto bundle near threshold.
+3. <strong>Adaptive Transmit Power Policy (<code>power.py</code>):</strong>
+   Continuously monitors receiver channel state information (CSI) and backs off transmitter power to the minimum margin needed for recovery, preventing the signal from ever entering the interceptor's high-SNR detection regime.</p>
+<hr />
+<h2 id="5-the-web-application-20-tool-workbench-architecture">5. The Web Application &amp; 20-Tool Workbench Architecture</h2>
+<h3 id="51-full-stack-design-fastapi-threejs">5.1 Full-Stack Design (FastAPI + Three.js)</h3>
+<p>The web application is located in <code>stego_crypto_api/</code> and <code>stego_crypto_frontend/</code>:
+- <strong>Backend:</strong> FastAPI running asynchronous REST endpoints for cryptography, steganography, digital watermarking, and GNU Radio SDR control.
+- <strong>Frontend:</strong> Vanilla ES6 modules with <strong>Three.js</strong> rendering an interactive 3D satellite deep-space relay, integrated with a comprehensive 20-tool interactive workbench.
+- <strong>Stateless Architecture:</strong> All payloads, images, and audio clips are processed in memory and never stored on disk, ensuring operational security.</p>
+<hr />
+<h3 id="52-password-protected-lsb-image-steganography-engineered-feature">5.2 Password-Protected LSB Image Steganography (Engineered Feature)</h3>
+<p>In standard image steganography, any party who discovers that data is hidden in LSBs can read the plaintext. SentinelSpread incorporates an advanced <strong>Password-Protected LSB Steganography Engine</strong>:</p>
+<pre><code>Transmitter Embedding:
+[ Secret Message ] + [ Password ]
+        |
+        v
+[ PBKDF2 Key Derivation ] (100,000 rounds SHA-256 + 16B Salt) ---&gt; 256-bit Key
+        |
+        v
+[ AES-256-GCM Encryption ] (12B Nonce + 128-bit Auth Tag)
+        |
+        v
+[ Encrypted Packet: Salt + Nonce + Ciphertext + Tag ]
+        |
+        v
+[ Prepend Magic 'IMGSTE' + 4B Length Indicator ]
+        |
+        v
+[ 1-Bit LSB Replacement across RGBA Channels ] ---&gt; Stego PNG Image
+</code></pre>
+<h4 id="verification-security-guarantees">Verification &amp; Security Guarantees:</h4>
+<ul>
+<li><strong>Correct Password:</strong> PBKDF2 derives the identical 256-bit AES key; AES-GCM verifies the 128-bit authentication tag and extracts the exact message.</li>
+<li><strong>Wrong Password:</strong> AES-GCM authentication fails immediately with an <code>InvalidTag</code> exception, triggering an HTTP 400 alert: <em>"Incorrect password! Decryption failed."</em></li>
+<li><strong>No Password Entered:</strong> The system detects magic marker <code>IMGSTE</code> and rejects extraction: <em>"This stego image is password-protected. Please enter the password."</em></li>
+<li><strong>Visual Imperceptibility:</strong> Modifying only the least significant bit of color channels results in Peak Signal-to-Noise Ratio (PSNR) $&gt; 50\text{ dB}$ and Mean Squared Error (MSE) $&lt; 0.5$, rendering the modification invisible to the human eye.</li>
+</ul>
+<hr />
+<h3 id="53-audio-steganography-dct-watermarking">5.3 Audio Steganography &amp; DCT Watermarking</h3>
+<ul>
+<li><strong>Audio Steganography (<code>audio_stego_engine.py</code>):</strong> Embeds AES-128-CBC encrypted envelopes into 16-bit PCM WAV audio sample LSBs. Includes real-time waveform visualization, delta mapping, and audio PSNR metrics.</li>
+<li><strong>Invisible Frequency-Domain Watermarking (<code>watermark_engine.py</code>):</strong> Computes $8 \times 8$ Discrete Cosine Transform (DCT) blocks across the image luminance (Y) channel. Embeds ownership watermark bits into mid-frequency DCT coefficients, providing robustness against image compression and cropping.</li>
+</ul>
+<hr />
+<h3 id="54-educational-rsa-primality-engine">5.4 Educational RSA &amp; Primality Engine</h3>
+<ul>
+<li><strong>Textbook BigInt RSA (<code>rsa_educational.py</code>):</strong> Visualizes the full mathematical mechanics of RSA without padding for pedagogical clarity: prime generation $p, q$, modulus $n = p \cdot q$, Euler's totient $\phi(n) = (p-1)(q-1)$, public exponent $e$, and private exponent $d \equiv e^{-1} \pmod{\phi(n)}$.</li>
+<li><strong>Miller-Rabin Primality Tester:</strong> Demonstrates probabilistic primality testing with arbitrary witness rounds, including deterministic detection of Carmichael numbers (e.g., $561$).</li>
+</ul>
+<hr />
+<h2 id="6-codebase-directory-file-by-file-guide">6. Codebase Directory &amp; File-by-File Guide</h2>
+<table>
+<thead>
+<tr>
+<th>Directory / File</th>
+<th>Stage / Role</th>
+<th>Technical Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>run.sh</code></td>
+<td>Execution</td>
+<td>Master shell automation script for starting web app, running tests, and executing demos.</td>
+</tr>
+<tr>
+<td><code>app.py</code></td>
+<td>Web Entrypoint</td>
+<td>Top-level ASGI entrypoint mounting <code>stego_crypto_api</code> and <code>stego_crypto_frontend</code>.</td>
+</tr>
+<tr>
+<td><code>cli.py</code></td>
+<td>CLI Interface</td>
+<td>Command-line interface for running stage tests, simulations, and benchmarks.</td>
+</tr>
+<tr>
+<td><code>config.yaml</code></td>
+<td>System Config</td>
+<td>Central parameter store (frequencies, sample rates, filter rolloff, spreading factors).</td>
+</tr>
+<tr>
+<td><code>sentinelspread/crypto/encryptor.py</code></td>
+<td>Stage 1</td>
+<td>AES-256-GCM authenticated payload encryptor &amp; <code>CryptoBundle</code> serializer.</td>
+</tr>
+<tr>
+<td><code>sentinelspread/crypto/decryptor.py</code></td>
+<td>Stage 1</td>
+<td>Session key unwrap &amp; AES-GCM authenticated decryptor.</td>
+</tr>
+<tr>
+<td><code>sentinelspread/crypto/key_mgmt.py</code></td>
+<td>Stage 1</td>
+<td>RSA-2048 keypair generation, PEM serialization/deserialization.</td>
+</tr>
+<tr>
+<td><code>sentinelspread/input/header.py</code></td>
+<td>Stage 1</td>
+<td>Protocol binary magic header encoder and validator.</td>
+</tr>
+<tr>
+<td><code>sentinelspread/input/input_handler.py</code></td>
+<td>Stage 1</td>
+<td>Text string/file and audio PCM WAV ingestion handler.</td>
+</tr>
+<tr>
+<td><code>sentinelspread/input/stego.py</code></td>
+<td>Stage 1</td>
+<td>Image LSB steganography and visual watermarking.</td>
+</tr>
+<tr>
+<td><code>sentinelspread/modem/mapper.py</code></td>
+<td>Stage 2</td>
+<td>BPSK and Gray-coded QPSK constellation mappers.</td>
+</tr>
+<tr>
+<td><code>sentinelspread/modem/rrc.py</code></td>
+<td>Stage 2</td>
+<td>Root-Raised Cosine pulse shaping &amp; matched filtering.</td>
+</tr>
+<tr>
+<td><code>sentinelspread/modem/sync.py</code></td>
+<td>Stage 2</td>
+<td>Mueller &amp; Müller symbol timing sync and Costas loop carrier recovery.</td>
+</tr>
+<tr>
+<td><code>sentinelspread/channel/awgn.py</code></td>
+<td>Stage 2</td>
+<td>Additive White Gaussian Noise channel with carrier offset simulation.</td>
+</tr>
+<tr>
+<td><code>sentinelspread/dsss/pn_gen.py</code></td>
+<td>Stage 3</td>
+<td>LFSR generator for $m$-sequences, Gold codes, and Barker codes.</td>
+</tr>
+<tr>
+<td><code>sentinelspread/dsss/spreader.py</code></td>
+<td>Stage 3</td>
+<td>Multiplies symbols by PN chips and attaches burst preamble.</td>
+</tr>
+<tr>
+<td><code>sentinelspread/dsss/correlator.py</code></td>
+<td>Stage 3</td>
+<td>Despreads chip stream using local PN replica with sliding correlation.</td>
+</tr>
+<tr>
+<td><code>sentinelspread/gnuradio/runner.py</code></td>
+<td>Stage 4</td>
+<td>GNU Radio flowgraph execution wrapper (simulated &amp; ADALM-Pluto hardware).</td>
+</tr>
+<tr>
+<td><code>sentinelspread/detector/statistical.py</code></td>
+<td>Stage 5</td>
+<td>Energy, Spectral Flatness, Kurtosis, Squaring, and Autocorrelation detectors.</td>
+</tr>
+<tr>
+<td><code>sentinelspread/detector/ml.py</code></td>
+<td>Stage 5</td>
+<td>Random Forest machine learning covert signal classifier.</td>
+</tr>
+<tr>
+<td><code>sentinelspread/harden/fhss.py</code></td>
+<td>Stage 5</td>
+<td>Frequency-Hopping Spread Spectrum countermeasure generator.</td>
+</tr>
+<tr>
+<td><code>sentinelspread/harden/fec.py</code></td>
+<td>Stage 5</td>
+<td>Hamming(7,4) forward error correction with block interleaving.</td>
+</tr>
+<tr>
+<td><code>sentinelspread/harden/power.py</code></td>
+<td>Stage 5</td>
+<td>Adaptive transmit power control policy.</td>
+</tr>
+<tr>
+<td><code>stego_crypto_api/stego_engine.py</code></td>
+<td>Web Suite</td>
+<td>Password-authenticated LSB image steganography engine.</td>
+</tr>
+<tr>
+<td><code>stego_crypto_api/audio_stego_engine.py</code></td>
+<td>Web Suite</td>
+<td>Audio WAV PCM16 LSB steganography engine.</td>
+</tr>
+<tr>
+<td><code>stego_crypto_api/watermark_engine.py</code></td>
+<td>Web Suite</td>
+<td>Visible and DCT-domain invisible digital watermarking engine.</td>
+</tr>
+<tr>
+<td><code>stego_crypto_frontend/</code></td>
+<td>Web UI</td>
+<td>Three.js 3D satellite visualization and 20-tool workbench.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="7-step-by-step-message-trace-from-text-to-air-to-text">7. Step-by-Step Message Trace (From Text to Air to Text)</h2>
+<p>To explain the complete journey of a message to the review panel:</p>
+<ol>
+<li><strong>User Input:</strong> Plaintext string <code>"Meet at the north gate, 21:40."</code> (30 bytes).</li>
+<li><strong>Binary Header Attachment:</strong> Input handler adds 16-byte header (<code>SSPD</code> magic, type <code>0x01</code>, length <code>30</code>). Total = 46 bytes.</li>
+<li><strong>AES-256-GCM Encryption:</strong> An ephemeral 256-bit AES key and 12-byte nonce encrypt the 46 bytes, generating 46 bytes of ciphertext and a 16-byte authentication tag.</li>
+<li><strong>RSA-2048-OAEP Key Wrapping:</strong> The 32-byte AES key is encrypted with Bob's 2048-bit RSA public key, producing a 256-byte wrapped key.</li>
+<li><strong>CryptoBundle Assembly:</strong> Binary pack creates a 336-byte bundle:
+   <code>[256B wrapped key | 12B nonce | 16B tag | 46B ciphertext | lengths]</code>.</li>
+<li><strong>Bit Conversion &amp; BPSK Mapping:</strong> 336 bytes = 2,688 bits. Mapped to symbols $s_k \in {-1.0, +1.0}$.</li>
+<li><strong>DSSS Spreading (SF=16):</strong> Each symbol is multiplied by 16 chips from an $m$-sequence PN generator, producing $2,688 \times 16 = 43,008$ chips.</li>
+<li><strong>Preamble Attachment:</strong> A 255-chip synchronization Barker/M-preamble is prepended.</li>
+<li><strong>Pulse Shaping:</strong> Upsampled to 4 samples/chip and passed through the TX RRC filter ($\alpha=0.35$), generating 173,052 complex samples.</li>
+<li><strong>Channel Degradation:</strong> Transmitted through an AWGN channel with $-8.0\text{ dB}$ SNR and $+0.0005$ carrier offset. The signal is buried under static.</li>
+<li><strong>Preamble Correlation &amp; Coarse Acquisition:</strong> Receiver slides local preamble copy across raw samples, detecting the cross-correlation spike and locking frame timing.</li>
+<li><strong>Despreading:</strong> Correlates with the synchronized local PN sequence, collapsing wideband noise and concentrating signal energy by $+12.04\text{ dB}$.</li>
+<li><strong>Costas Loop Tracking:</strong> Tracks carrier phase error on the despread symbols and resolves any $180^\circ$ phase ambiguity.</li>
+<li><strong>Demapping:</strong> Decides bits based on symbol sign ($\text{sign} &gt; 0 \to 1$, $&lt; 0 \to 0$).</li>
+<li><strong>Crypto Unwrapping:</strong> RSA private key decrypts the 256-bit AES key.</li>
+<li><strong>AEAD Verification:</strong> AES-GCM computes the authentication tag over the ciphertext. If matched, it decrypts the 46 bytes.</li>
+<li><strong>Header Strip &amp; Delivery:</strong> Verifies <code>SSPD</code> header and returns: <code>"Meet at the north gate, 21:40."</code> with <strong>0 bit errors</strong>.</li>
+</ol>
+<hr />
+<h2 id="8-comprehensive-viva-review-defense-qa">8. Comprehensive Viva &amp; Review Defense Q&amp;A</h2>
+<h3 id="q1-why-is-dsss-preferred-over-simple-cryptography">Q1: Why is DSSS preferred over simple cryptography?</h3>
+<blockquote>
+<p><em>"Cryptography protects content confidentiality, but leaves communication presence completely visible. In high-threat environments, RF interceptors can detect transmissions, analyze traffic patterns, and locate the transmitter. DSSS achieves Low Probability of Intercept (LPI) and Low Probability of Detection (LPD) by spreading energy below the channel noise floor."</em></p>
+</blockquote>
+<h3 id="q2-what-is-processing-gain-and-how-is-it-derived">Q2: What is Processing Gain and how is it derived?</h3>
+<blockquote>
+<p><em>"Processing gain is the ratio of spread bandwidth to data bandwidth: $G_p = 10 \log_{10}(SF)$. Because the receiver multiplies the incoming signal by a synchronized replica of the deterministic PN code, the signal energy coherently integrates, while uncorrelated noise power is divided by $SF$. For $SF=128$, $G_p = 21.07\text{ dB}$."</em></p>
+</blockquote>
+<h3 id="q3-why-did-the-classic-receiver-fail-below-4text-db-while-your-despread-first-receiver-works-at-15text-db">Q3: Why did the classic receiver fail below $+4\text{ dB}$ while your despread-first receiver works at $-15\text{ dB}$?</h3>
+<blockquote>
+<p><em>"In a classic receiver, symbol timing recovery (Mueller &amp; Müller) and carrier tracking (Costas loop) operate on raw chips before despreading. At negative SNR, noise drowns the chips, causing synchronizers to slip and lose lock. Our despread-first receiver correlates the burst preamble and applies despreading FIRST. This injects the full $+12$ to $+21\text{ dB}$ processing gain advantage before carrier tracking, allowing the Costas loop to operate on clean, despread symbols."</em></p>
+</blockquote>
+<h3 id="q4-why-is-aes-256-gcm-used-instead-of-aes-cbc">Q4: Why is AES-256-GCM used instead of AES-CBC?</h3>
+<blockquote>
+<p><em>"AES-GCM is an Authenticated Encryption with Associated Data (AEAD) cipher. It produces a 128-bit authentication tag. In noisy covert channels or adversarial jamming environments, bit corruption must be caught immediately. GCM guarantees that even a single flipped bit causes immediate authentication rejection, preventing corrupted or malicious payload delivery."</em></p>
+</blockquote>
+<h3 id="q5-what-is-the-snr-wall-in-energy-detection">Q5: What is the 'SNR Wall' in energy detection?</h3>
+<blockquote>
+<p><em>"In theoretical radiometry, arbitrarily weak signals can be detected with infinite integration time. In reality, receiver noise temperature and gain drift by $\pm 0.5\text{ dB}$. When the covert signal power is smaller than this uncertainty window, the radiometer cannot mathematically distinguish between a weak transmission and a slightly warm noise floor."</em></p>
+</blockquote>
+<h3 id="q6-how-does-frequency-hopping-fhss-defeat-the-carrier-squaring-detector">Q6: How does Frequency Hopping (FHSS) defeat the Carrier-Squaring detector?</h3>
+<blockquote>
+<p><em>"Squaring a BPSK signal cancels the $\pm 1$ phase modulation, producing an unmodulated carrier tone at $2f_c$. By pseudo-randomly hopping across 8 sub-bands every 32 chips, the carrier tone's energy is dispersed across multiple frequency bins, reducing squaring detection rates from $100\%$ down to $4\%$."</em></p>
+</blockquote>
+<h3 id="q7-how-does-your-new-password-protected-image-steganography-work">Q7: How does your new Password-Protected Image Steganography work?</h3>
+<blockquote>
+<p><em>"We integrated PBKDF2-HMAC-SHA256 key derivation (100,000 iterations) with AES-256-GCM encryption. When a password is provided, a random 16-byte salt and 12-byte nonce encrypt the payload before LSB embedding. Only an extractor who supplies the exact password can decrypt the payload; wrong or missing passwords fail immediately with an authentication error."</em></p>
+</blockquote>
+
+</body>
+</html>
